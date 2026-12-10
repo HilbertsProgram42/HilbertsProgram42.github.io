@@ -121,6 +121,20 @@ const EPISODES = [
         <div class="links" style="margin-top:10px"><a class="video" id="film3" href="https://youtu.be/KtCrFijm-vs" target="_blank" rel="noopener">▶ Watch</a></div></div>
       <div class="card"><b>Part 4 · Divisibility in rings</b><span>Episodes 35–42</span>
         <div class="links" style="margin-top:10px"><a class="video" id="film4" href="https://youtu.be/nRwb5wOsgVU" target="_blank" rel="noopener">▶ Watch</a></div></div>
+      <div class="card"><b>Part 5 · Modules</b><span>Episodes 43–53</span>
+        <div class="links" style="margin-top:10px"><a class="video" id="film5" href="https://youtu.be/aChsNAjNA18" target="_blank" rel="noopener">▶ Watch</a></div></div>
+      <div class="card"><b>Part 6 · Fields – first notions</b><span>Episodes 54–62</span>
+        <div class="links" style="margin-top:10px"><a class="video" id="film6" href="https://youtu.be/1zrk5-CvYPU" target="_blank" rel="noopener">▶ Watch</a></div></div>
+      <div class="card"><b>Part 7 · Splitting fields and finite fields</b><span>Episodes 63–72</span>
+        <div class="links" style="margin-top:10px"><a class="video" id="film7" href="https://youtu.be/LiL8P8P6RqM" target="_blank" rel="noopener">▶ Watch</a></div></div>
+      <div class="card"><b>Part 8 · Galois theory</b><span>Episodes 73–81</span>
+        <div class="links" style="margin-top:10px"><a class="video" id="film8" href="https://youtu.be/T20A_PMZ9WU" target="_blank" rel="noopener">▶ Watch</a></div></div>
+      <div class="card"><b>Part 9 · Roots of unity and regular polygons</b><span>Episodes 82–87</span>
+        <div class="links" style="margin-top:10px"><a class="video" id="film9" href="https://youtu.be/YzO2lLE_80s" target="_blank" rel="noopener">▶ Watch</a></div></div>
+      <div class="card"><b>Part 10 · The Galois group of a polynomial</b><span>Episodes 88–93</span>
+        <div class="links" style="margin-top:10px"><a class="video" id="film10" href="https://youtu.be/3Wf5aKC2zWA" target="_blank" rel="noopener">▶ Watch</a></div></div>
+      <div class="card"><b>Part 11 · Solving equations by radicals</b><span>Episodes 94–100</span>
+        <div class="links" style="margin-top:10px"><a class="video" id="film11" data-release="2026-12-11T18:00:00+01:00" href="https://youtu.be/TNUSHW60L_U" target="_blank" rel="noopener">▶ Watch</a></div></div>
       <div class="card"><b>Exam preparation</b><span>Core concepts, many exam problems, a full mock exam</span>
         <div class="links" style="margin-top:10px"><a class="video" href="https://youtu.be/ENeHKmmjCv4" target="_blank" rel="noopener">▶ Watch (7 h)</a></div></div>
     </div>
@@ -185,6 +199,19 @@ const EPISODES = [
     list.appendChild(div);
   }
   if (PLAYLIST) { const p = document.getElementById("playlist"); p.href = PLAYLIST; p.target = "_blank"; }
+</script>
+<script>
+// Videos that are scheduled but not yet public show their release time until then.
+document.querySelectorAll("[data-release]").forEach(function (a) {
+  var t = new Date(a.getAttribute("data-release"));
+  if (Date.now() < t.getTime()) {
+    var s = document.createElement("span");
+    s.style.opacity = ".7";
+    s.style.display = "block"; s.style.fontSize = "13px"; s.style.marginTop = "6px";
+    s.textContent = "Online from " + t.toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    a.closest(".card").appendChild(s);
+  }
+});
 </script>
 </body>
 </html>
